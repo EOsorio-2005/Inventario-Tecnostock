@@ -107,4 +107,14 @@ $movimientos = $stmtHist->fetchAll(PDO::FETCH_ASSOC);
     </div>
 </div>
 
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+    const cantidad = parseInt(document.querySelector('input[name="cantidad"]').value);
+    if (isNaN(cantidad) || cantidad <= 0) {
+        e.preventDefault();
+        alert('Validación JS: La cantidad del movimiento debe ser mayor a cero.');
+    }
+});
+</script>
+
 <?php include 'footer.php'; ?>

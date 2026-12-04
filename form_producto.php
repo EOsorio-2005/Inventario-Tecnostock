@@ -105,4 +105,17 @@ $categorias = $stmtCat->fetchAll(PDO::FETCH_ASSOC);
     </div>
 </div>
 
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+    const precio = parseFloat(document.querySelector('input[name="precio"]').value);
+    const stockActual = parseInt(document.querySelector('input[name="stock_actual"]').value);
+    const stockMinimo = parseInt(document.querySelector('input[name="stock_minimo"]').value);
+
+    if (precio < 0 || stockActual < 0 || stockMinimo < 0) {
+        e.preventDefault();
+        alert('Validación JS: El precio y los valores de stock no pueden ser negativos.');
+    }
+});
+</script>
+
 <?php include 'footer.php'; ?>
